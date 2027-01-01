@@ -1,25 +1,127 @@
 extends CharacterBody2D
 
+@onready var coyote_timer: Timer = $CoyoteTimer
 
-const SPEED = 300.0
-const JUMP_VELOCITY = -400.0
-
+const SPEED = 400.0
+const ACClELERATION = 3500
+const SLOW = 4500
+const JUMP_VELOCITY = -625.0
+const JUMP_FALL_LIGHT = 105
+const JUMP_FALL_MIDDLE = 200
+const JUMP_FALL_HEAVY = 285
+var hold_jump = false
+var hold_jump_BUFFER = false
+var move_left = false
+var move_right = false
+var swap_direction_left = false
+var swap_direction_right = false
+var jumped = false
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
 	if not is_on_floor():
 		velocity += get_gravity() * delta
+	else:
+		jumped = false
 
 	# Handle jump.
-	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
+	if Input.is_action_just_pressed("Jump") and is_on_floor():
+		hold_jump = true
 		velocity.y = JUMP_VELOCITY
+		jumped = true
+	#Variable Jump Height
+	if Input.is_action_just_released("Jump"):
+		if hold_jump:
+			hold_jump = false
+			hold_jump_BUFFER = true
+		if velocity.y <= -425:
+			velocity.y = move_toward(velocity.y, 0, JUMP_FALL_HEAVY)
+			#print("low")
+		elif velocity.y <= -300 and velocity.y > -425:
+			velocity.y = move_toward(velocity.y, 0, JUMP_FALL_MIDDLE)
+			#print("mid")
+		elif velocity.y <= -100 and velocity.y > -300:
+			velocity.y = move_toward(velocity.y, 0, JUMP_FALL_LIGHT)
 
+	#Buffer jump mechanism
+	if hold_jump_BUFFER:
+		if Input.is_action_pressed("Jump"):
+			if is_on_floor():
+				hold_jump_BUFFER = false
+				hold_jump = true
+				velocity.y = JUMP_VELOCITY
+
+	#Fall and move speed limiter
+	if velocity.y > 900:
+		velocity.y = 900
+		
+	#Start hold check sequence for buffer
+	if Input.is_action_just_pressed("Jump"):
+		hold_jump = true
+	
+	#Coyote Jump
+	if !is_on_floor() and !jumped and coyote_timer.is_stopped():
+		coyote_timer.start()
+		print("started")
+		jumped = true
+		
+	if !coyote_timer.is_stopped() and Input.is_action_just_pressed("Jump"):
+		
+		velocity.y = JUMP_VELOCITY
+		print("hi")
+			
+		
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
-	var direction := Input.get_axis("ui_left", "ui_right")
-	if direction:
-		velocity.x = direction * SPEED
-	else:
-		velocity.x = move_toward(velocity.x, 0, SPEED)
+	
+	#Left and Right movement
+	if Input.is_action_pressed("Left"):
+		if Input.is_action_just_pressed("Left"):
+			move_left = true
+			move_right = false
+					
+		if move_left:
+			velocity.x = move_toward(velocity.x, -SPEED, ACClELERATION * delta)
+
+	if Input.is_action_pressed("Right"):
+		if Input.is_action_just_pressed("Right"):
+			move_left = false
+			move_right = true
+		
+		if move_right:
+			velocity.x = move_toward(velocity.x, SPEED, ACClELERATION * delta)
+			
+	#Swaps movement to whatever the last direction pressed was
+	if Input.is_action_just_released("Right"):
+		swap_direction_left = true
+		swap_direction_right = false
+		if swap_direction_left:
+			if Input.is_action_pressed("Left") and !Input.is_action_pressed("Right"):
+				move_left = true
+				move_right = false
+
+			if move_left:
+				velocity.x = move_toward(velocity.x, -SPEED, ACClELERATION * delta)
+							
+	if Input.is_action_just_released("Left"):
+		
+		swap_direction_left = false
+		swap_direction_right = true
+		if swap_direction_right:
+			if Input.is_action_pressed("Right") and !Input.is_action_pressed("Left"):
+				move_left = false
+				move_right = true
+
+				if move_right:
+					velocity.x = move_toward(velocity.x, SPEED, ACClELERATION * delta)	
+					
+	#Slow down if not moving
+	if !Input.is_action_pressed("Left") and !Input.is_action_pressed("Right"):
+		velocity.x = move_toward(velocity.x, 0, SLOW * delta)
+			
+
+		
+		
+	
 
 	move_and_slide()

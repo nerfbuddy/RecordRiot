@@ -14,9 +14,23 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5364x"]
+size = Vector2(96, 176)
+
 [node name="DJ_Simon" type="CharacterBody2D" unique_id=922800939]
+position = Vector2(-10, -3)
 script = ExtResource("1_5364x")
+metadata/_edit_group_ = true
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1919738048]
 texture_filter = 1
+position = Vector2(0, -1)
 sprite_frames = SubResource("SpriteFrames_rbcw5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=921589800]
+position = Vector2(-8, 40)
+shape = SubResource("RectangleShape2D_5364x")
+
+[node name="CoyoteTimer" type="Timer" parent="." unique_id=12857983]
+wait_time = 0.15
+one_shot = true
