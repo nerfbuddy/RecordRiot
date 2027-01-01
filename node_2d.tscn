@@ -1,3 +1,27 @@
-[gd_scene format=3 uid="uid://cxosayx7cd05y"]
+[gd_scene format=4 uid="uid://cxosayx7cd05y"]
 
-[node name="Node2D" type="Node2D" unique_id=1785090640]
+[ext_resource type="PackedScene" uid="uid://cn1d0mrwjgs7p" path="res://dj_simon.tscn" id="1_0e48y"]
+[ext_resource type="Texture2D" uid="uid://dl3fgx4n6umd3" path="res://Sprites/Block_Test.png" id="2_epypp"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_h2yge"]
+texture = ExtResource("2_epypp")
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_0xm2m"]
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_h2yge")
+
+[node name="Level" type="Node2D" unique_id=1785090640]
+
+[node name="DJ_Simon" parent="." unique_id=922800939 instance=ExtResource("1_0e48y")]
+position = Vector2(972, 961)
+scale = Vector2(0.5, 0.5)
+
+[node name="Block" type="TileMapLayer" parent="." unique_id=161862362]
+scale = Vector2(2.5, 2.5)
+tile_map_data = PackedByteArray("AAAAABoAAAAAAAAAAAABABoAAAAAAAAAAAACABoAAAAAAAAAAAADABoAAAAAAAAAAAAEABoAAAAAAAAAAAAFABoAAAAAAAAAAAAGABoAAAAAAAAAAAAHABoAAAAAAAAAAAAIABoAAAAAAAAAAAAJABoAAAAAAAAAAAAKABoAAAAAAAAAAAALABoAAAAAAAAAAAAMABoAAAAAAAAAAAANABoAAAAAAAAAAAAOABoAAAAAAAAAAAAPABoAAAAAAAAAAAAQABoAAAAAAAAAAAARABoAAAAAAAAAAAASABoAAAAAAAAAAAATABoAAAAAAAAAAAAUABoAAAAAAAAAAAAVABoAAAAAAAAAAAAWABoAAAAAAAAAAAAXABoAAAAAAAAAAAAYABoAAAAAAAAAAAAZABoAAAAAAAAAAAAaABoAAAAAAAAAAAAbABoAAAAAAAAAAAAcABoAAAAAAAAAAAAdABoAAAAAAAAAAAAeABoAAAAAAAAAAAAfABoAAAAAAAAAAAAgABoAAAAAAAAAAAAhABoAAAAAAAAAAAAiABoAAAAAAAAAAAAjABoAAAAAAAAAAAAkABoAAAAAAAAAAAAlABoAAAAAAAAAAAAmABoAAAAAAAAAAAAnABoAAAAAAAAAAAAoABoAAAAAAAAAAAApABoAAAAAAAAAAAAqABoAAAAAAAAAAAArABoAAAAAAAAAAAAsABoAAAAAAAAAAAAtABoAAAAAAAAAAAAuABoAAAAAAAAAAAAvABoAAAAAAAAAAAA=")
+tile_set = SubResource("TileSet_0xm2m")
