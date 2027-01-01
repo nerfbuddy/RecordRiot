@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://cn1d0mrwjgs7p"]
 
 [ext_resource type="Script" uid="uid://ck28o5kwlfsoh" path="res://dj_simon.gd" id="1_5364x"]
-[ext_resource type="Texture2D" uid="uid://4n0vwtuiwrqj" path="res://Sprites/DJ_Simon.png" id="2_t4p0j"]
+[ext_resource type="Texture2D" uid="uid://yjcf7h4hnxrh" path="res://Sprites/DJ_Simon_Idle_1.png" id="2_doptx"]
 [ext_resource type="Texture2D" uid="uid://djh60v1y8v8rn" path="res://Sprites/DJ_Simon_Walk_1.png" id="3_0qcow"]
+[ext_resource type="Texture2D" uid="uid://db3iycysymrbe" path="res://Sprites/DJ_Simon_Idle_2.png" id="3_jhx4l"]
+[ext_resource type="Texture2D" uid="uid://k6pfa818jvmc" path="res://Sprites/DJ_Simon_Idle_3.png" id="4_0vi20"]
 [ext_resource type="Texture2D" uid="uid://dna5vxtwmyu0c" path="res://Sprites/DJ_Simon_Walk_2.png" id="4_wso60"]
 [ext_resource type="Texture2D" uid="uid://c2ffs6ww4ypxx" path="res://Sprites/DJ_Simon_Walk_3.png" id="5_doptx"]
 
@@ -10,11 +12,20 @@
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("2_t4p0j")
+"texture": ExtResource("2_doptx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_jhx4l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_doptx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_0vi20")
 }],
 "loop": 1,
 "name": &"idle",
-"speed": 5.0
+"speed": 4.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -46,7 +57,8 @@ metadata/_edit_group_ = true
 texture_filter = 1
 position = Vector2(0, -1)
 sprite_frames = SubResource("SpriteFrames_rbcw5")
-animation = &"run"
+animation = &"idle"
+frame_progress = 0.1916166
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=921589800]
 position = Vector2(-8, 40)
