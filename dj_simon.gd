@@ -60,6 +60,7 @@ func _physics_process(delta: float) -> void:
 	#Start hold check sequence for buffer
 	if Input.is_action_just_pressed("Jump"):
 		hold_jump = true
+		animation.play("jump")
 	
 	#Coyote Jump
 	if !is_on_floor() and !jumped and coyote_timer.is_stopped():
@@ -69,7 +70,6 @@ func _physics_process(delta: float) -> void:
 	if !coyote_timer.is_stopped() and Input.is_action_just_pressed("Jump"):
 		
 		velocity.y = JUMP_VELOCITY
-		print("hi")
 			
 		
 	# Get the input direction and handle the movement/deceleration.
@@ -77,8 +77,9 @@ func _physics_process(delta: float) -> void:
 	
 	#Left and Right movement
 	if Input.is_action_pressed("Left"):
-		animation.play("run")
-		animation.flip_h = true
+		if !jumped:
+			animation.play("run")
+			animation.flip_h = true
 		if Input.is_action_just_pressed("Left"):
 			move_left = true
 			move_right = false
@@ -87,8 +88,9 @@ func _physics_process(delta: float) -> void:
 			velocity.x = move_toward(velocity.x, -SPEED, ACClELERATION * delta)
 
 	if Input.is_action_pressed("Right"):
-		animation.play("run")
-		animation.flip_h = false
+		if !jumped:
+			animation.play("run")
+			animation.flip_h = false
 		if Input.is_action_just_pressed("Right"):
 			move_left = false
 			move_right = true
@@ -122,8 +124,9 @@ func _physics_process(delta: float) -> void:
 	#Slow down if not moving
 	if !Input.is_action_pressed("Left") and !Input.is_action_pressed("Right"):
 		velocity.x = move_toward(velocity.x, 0, SLOW * delta)
-		animation.play("idle")
-		animation.flip_h = false
+		if !jumped:
+			animation.play("idle")
+			animation.flip_h = false
 			
 
 		
