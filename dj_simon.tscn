@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://cn1d0mrwjgs7p"]
+
+[ext_resource type="Script" uid="uid://ck28o5kwlfsoh" path="res://dj_simon.gd" id="1_5364x"]
+[ext_resource type="Texture2D" uid="uid://4n0vwtuiwrqj" path="res://Sprites/DJ_Simon.png" id="2_t4p0j"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_rbcw5"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_t4p0j")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="DJ_Simon" type="CharacterBody2D" unique_id=922800939]
+script = ExtResource("1_5364x")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1919738048]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_rbcw5")
