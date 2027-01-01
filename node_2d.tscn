@@ -18,7 +18,7 @@ sources/0 = SubResource("TileSetAtlasSource_h2yge")
 [node name="Level" type="Node2D" unique_id=1785090640]
 
 [node name="DJ_Simon" parent="." unique_id=922800939 instance=ExtResource("1_0e48y")]
-position = Vector2(972, 961)
+position = Vector2(905, 971)
 scale = Vector2(0.5, 0.5)
 
 [node name="Block" type="TileMapLayer" parent="." unique_id=161862362]

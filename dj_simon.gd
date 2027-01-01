@@ -2,6 +2,8 @@ extends CharacterBody2D
 
 @onready var coyote_timer: Timer = $CoyoteTimer
 
+@onready var animation = $AnimatedSprite2D
+
 const SPEED = 400.0
 const ACClELERATION = 3500
 const SLOW = 4500
@@ -62,7 +64,6 @@ func _physics_process(delta: float) -> void:
 	#Coyote Jump
 	if !is_on_floor() and !jumped and coyote_timer.is_stopped():
 		coyote_timer.start()
-		print("started")
 		jumped = true
 		
 	if !coyote_timer.is_stopped() and Input.is_action_just_pressed("Jump"):
@@ -76,6 +77,8 @@ func _physics_process(delta: float) -> void:
 	
 	#Left and Right movement
 	if Input.is_action_pressed("Left"):
+		animation.play("run")
+		animation.flip_h = true
 		if Input.is_action_just_pressed("Left"):
 			move_left = true
 			move_right = false
@@ -84,10 +87,11 @@ func _physics_process(delta: float) -> void:
 			velocity.x = move_toward(velocity.x, -SPEED, ACClELERATION * delta)
 
 	if Input.is_action_pressed("Right"):
+		animation.play("run")
+		animation.flip_h = false
 		if Input.is_action_just_pressed("Right"):
 			move_left = false
 			move_right = true
-		
 		if move_right:
 			velocity.x = move_toward(velocity.x, SPEED, ACClELERATION * delta)
 			
@@ -118,6 +122,8 @@ func _physics_process(delta: float) -> void:
 	#Slow down if not moving
 	if !Input.is_action_pressed("Left") and !Input.is_action_pressed("Right"):
 		velocity.x = move_toward(velocity.x, 0, SLOW * delta)
+		animation.play("idle")
+		animation.flip_h = false
 			
 
 		
