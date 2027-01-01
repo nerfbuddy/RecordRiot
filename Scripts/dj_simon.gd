@@ -62,18 +62,11 @@ func _physics_process(delta: float) -> void:
 	#Coyote Jump
 	if !is_on_floor() and !jumped and coyote_timer.is_stopped():
 		coyote_timer.start()
-		print("started")
 		jumped = true
 		
 	if !coyote_timer.is_stopped() and Input.is_action_just_pressed("Jump"):
-		
 		velocity.y = JUMP_VELOCITY
-		print("hi")
-			
-		
-	# Get the input direction and handle the movement/deceleration.
-	# As good practice, you should replace UI actions with custom gameplay actions.
-	
+
 	#Left and Right movement
 	if Input.is_action_pressed("Left"):
 		if Input.is_action_just_pressed("Left"):
@@ -119,9 +112,4 @@ func _physics_process(delta: float) -> void:
 	if !Input.is_action_pressed("Left") and !Input.is_action_pressed("Right"):
 		velocity.x = move_toward(velocity.x, 0, SLOW * delta)
 			
-
-		
-		
-	
-
 	move_and_slide()
