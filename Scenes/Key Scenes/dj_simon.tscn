@@ -1,13 +1,13 @@
 [gd_scene format=3 uid="uid://cn1d0mrwjgs7p"]
 
-[ext_resource type="Script" uid="uid://ck28o5kwlfsoh" path="res://dj_simon.gd" id="1_5364x"]
-[ext_resource type="Texture2D" uid="uid://4n0vwtuiwrqj" path="res://Sprites/DJ_Simon.png" id="2_t4p0j"]
+[ext_resource type="Script" uid="uid://ck28o5kwlfsoh" path="res://Scripts/dj_simon.gd" id="1_bhdrt"]
+[ext_resource type="Texture2D" uid="uid://4n0vwtuiwrqj" path="res://Sprites/DJ_Simon.png" id="2_w6cek"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_rbcw5"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("2_t4p0j")
+"texture": ExtResource("2_w6cek")
 }],
 "loop": 1,
 "name": &"default",
@@ -19,7 +19,8 @@ size = Vector2(96, 176)
 
 [node name="DJ_Simon" type="CharacterBody2D" unique_id=922800939]
 position = Vector2(-10, -3)
-script = ExtResource("1_5364x")
+scale = Vector2(0.3, 0.3)
+script = ExtResource("1_bhdrt")
 metadata/_edit_group_ = true
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1919738048]
@@ -27,10 +28,16 @@ texture_filter = 1
 position = Vector2(0, -1)
 sprite_frames = SubResource("SpriteFrames_rbcw5")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=921589800]
-position = Vector2(-8, 40)
-shape = SubResource("RectangleShape2D_5364x")
-
 [node name="CoyoteTimer" type="Timer" parent="." unique_id=12857983]
 wait_time = 0.15
 one_shot = true
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=821685599]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=921589800]
+position = Vector2(-8, 40)
+shape = SubResource("RectangleShape2D_5364x")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=569160527]
+position = Vector2(-8, 40)
+shape = SubResource("RectangleShape2D_5364x")
