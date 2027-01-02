@@ -14,3 +14,5 @@ scale = Vector2(0.5, 0.5)
 position = Vector2(858, 565)
 
 [node name="TileMapLayerPath" parent="." unique_id=352557092 instance=ExtResource("1_c6iok")]
+_jump_distance = 6
+_jump_height = 3
