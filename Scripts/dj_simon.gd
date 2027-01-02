@@ -2,6 +2,8 @@ extends CharacterBody2D
 
 @onready var coyote_timer: Timer = $CoyoteTimer
 
+@onready var animation = $AnimatedSprite2D
+
 const SPEED = 400.0
 const ACClELERATION = 3500
 const SLOW = 4500
@@ -16,16 +18,20 @@ var move_right = false
 var swap_direction_left = false
 var swap_direction_right = false
 var jumped = false
+var isJumpedAnimationDelay = false
 
 func _physics_process(delta: float) -> void:
+	#print("Jumped: ", jumped, " Hold Jump: ", hold_jump, " Hold Jump Buffer: ", hold_jump_BUFFER, "Is On Floor: ", is_on_floor())
 	# Add the gravity.
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 	else:
 		jumped = false
+		isJumpedAnimationDelay = false
 
 	# Handle jump.
 	if Input.is_action_just_pressed("Jump") and is_on_floor():
+		
 		hold_jump = true
 		velocity.y = JUMP_VELOCITY
 		jumped = true
@@ -49,33 +55,30 @@ func _physics_process(delta: float) -> void:
 			if is_on_floor():
 				hold_jump_BUFFER = false
 				hold_jump = true
+				jumped = true
 				velocity.y = JUMP_VELOCITY
 
 	#Fall and move speed limiter
 	if velocity.y > 900:
 		velocity.y = 900
 		
-	#Start hold check sequence for buffer
+	#Start hold check sequence for buffer & start animation for jump
 	if Input.is_action_just_pressed("Jump"):
 		hold_jump = true
+	
 	
 	#Coyote Jump
 	if !is_on_floor() and !jumped and coyote_timer.is_stopped():
 		coyote_timer.start()
-		print("started")
 		jumped = true
 		
 	if !coyote_timer.is_stopped() and Input.is_action_just_pressed("Jump"):
-		
 		velocity.y = JUMP_VELOCITY
-		print("hi")
-			
-		
-	# Get the input direction and handle the movement/deceleration.
-	# As good practice, you should replace UI actions with custom gameplay actions.
-	
 	#Left and Right movement
 	if Input.is_action_pressed("Left"):
+		# if !jumped:
+		# 	animation.play("run")
+		# 	animation.flip_h = true
 		if Input.is_action_just_pressed("Left"):
 			move_left = true
 			move_right = false
@@ -84,10 +87,12 @@ func _physics_process(delta: float) -> void:
 			velocity.x = move_toward(velocity.x, -SPEED, ACClELERATION * delta)
 
 	if Input.is_action_pressed("Right"):
+		# if !jumped:
+		# 	animation.play("run")
+		# 	animation.flip_h = false
 		if Input.is_action_just_pressed("Right"):
 			move_left = false
 			move_right = true
-		
 		if move_right:
 			velocity.x = move_toward(velocity.x, SPEED, ACClELERATION * delta)
 			
@@ -118,9 +123,25 @@ func _physics_process(delta: float) -> void:
 	#Slow down if not moving
 	if !Input.is_action_pressed("Left") and !Input.is_action_pressed("Right"):
 		velocity.x = move_toward(velocity.x, 0, SLOW * delta)
-			
-
+		# if is_on_floor():
+		# 	animation.play("idle")
+		# 	animation.flip_h = false
 		
+
+	if (velocity.y < 0 and !is_on_floor()):
+		if !isJumpedAnimationDelay:
+			animation.play("jump")
+			isJumpedAnimationDelay = true
+	if (is_on_floor() and !jumped and velocity.x != 0):
+		animation.play("run")
+	if (velocity.y == 0 and velocity.x == 0 and is_on_floor() and !jumped):
+		animation.play("idle")
+		animation.flip_h = false
+	if (velocity.x > 0):
+		animation.flip_h = false
+	if (velocity.x < 0):
+		animation.flip_h = true
+
 		
 	
 
