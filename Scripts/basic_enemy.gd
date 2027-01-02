@@ -102,6 +102,8 @@ func jump_left_edge_to_right_edge() -> bool:
 func jump() -> void:# If controlling player by button or keyboard inputs, may need to uncomment this line 
 	print("Jump..?")
 	print(_prev_target, " ", _target)
+	if velocity.x == 0 and ((_prev_target == null and _target == null) or _target.is_position_point):
+		velocity.y = JUMP_VELOCITY
 	if _prev_target == null or \
 		_prev_target.is_position_point or \
 		_target == null or \
