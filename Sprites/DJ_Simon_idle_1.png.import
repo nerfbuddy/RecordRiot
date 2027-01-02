@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://yjcf7h4hnxrh"
-path="res://.godot/imported/DJ_Simon_Idle_1.png-282154537a4ef7710537101ba06567e4.ctex"
+uid="uid://bhnet0qibv3bk"
+path="res://.godot/imported/DJ_Simon_idle_1.png-a04cd9bb0f702f5b8234d82108c6952c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/DJ_Simon_Idle_1.png"
-dest_files=["res://.godot/imported/DJ_Simon_Idle_1.png-282154537a4ef7710537101ba06567e4.ctex"]
+source_file="res://Sprites/DJ_Simon_idle_1.png"
+dest_files=["res://.godot/imported/DJ_Simon_idle_1.png-a04cd9bb0f702f5b8234d82108c6952c.ctex"]
 
 [params]
 
