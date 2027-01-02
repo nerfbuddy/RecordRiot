@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://dq0ng7pkku7o1"]
 
-[ext_resource type="PackedScene" uid="uid://cn1d0mrwjgs7p" path="res://Scenes/Key Scenes/dj_simon.tscn" id="1_prorm"]
-[ext_resource type="Texture2D" uid="uid://dl3fgx4n6umd3" path="res://Sprites/Block_Test.png" id="2_t27ic"]
+[ext_resource type="PackedScene" uid="uid://cn1d0mrwjgs7p" path="res://Scenes/Key_Scenes/dj_simon.tscn" id="1_prorm"]
+[ext_resource type="Texture2D" uid="uid://dl3fgx4n6umd3" path="res://Sprites/Mozart_Block.png" id="2_prorm"]
 [ext_resource type="Texture2D" uid="uid://b0t3xo8h6d71a" path="res://Sprites/Start button placeholder.jpg" id="3_es8ky"]
 [ext_resource type="Script" uid="uid://i8my80xelo70" path="res://Scripts/button.gd" id="4_cpnto"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_36ke7"]
-texture = ExtResource("2_t27ic")
+texture = ExtResource("2_prorm")
 0:0/0 = 0
 0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 1:0/0 = 0

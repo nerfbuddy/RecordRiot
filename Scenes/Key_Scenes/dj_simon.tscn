@@ -91,15 +91,15 @@ size = Vector2(40, 103)
 
 [node name="DJ_Simon" type="CharacterBody2D" unique_id=922800939]
 position = Vector2(-10, -3)
+scale = Vector2(0.4, 0.4)
 script = ExtResource("1_5364x")
+metadata/_edit_group_ = true
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1919738048]
 texture_filter = 1
 position = Vector2(0, -1)
 sprite_frames = SubResource("SpriteFrames_rbcw5")
-animation = &"atk"
-frame = 2
-frame_progress = 1.0
+animation = &"idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=921589800]
 position = Vector2(-8, 40)

@@ -1,6 +1,6 @@
 extends Node2D
 
-var level = 0
+var level = 1
 var current_level_root: Node = null
 
 
