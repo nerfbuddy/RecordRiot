@@ -18,10 +18,13 @@ sources/0 = SubResource("TileSetAtlasSource_36ke7")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_36ke7"]
 size = Vector2(145, 263)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_riv1q"]
+size = Vector2(117, 180)
+
 [node name="LevelRoot" type="Node2D" unique_id=1785090640]
 
 [node name="DJ_Simon" parent="." unique_id=922800939 instance=ExtResource("1_1c2mv")]
-position = Vector2(104.00006, 995)
+position = Vector2(196, 883)
 
 [node name="Block" type="TileMapLayer" parent="." unique_id=161862362]
 scale = Vector2(2.5, 2.5)
@@ -29,11 +32,14 @@ tile_map_data = PackedByteArray("AAAAABoAAAAAAAAAAAABABoAAAAAAAAAAAACABoAAAAAAAA
 tile_set = SubResource("TileSet_0xm2m")
 
 [node name="Level Exit" type="Area2D" parent="." unique_id=953648430]
-position = Vector2(-27, -16)
-metadata/_edit_group_ = true
+position = Vector2(557, 38)
 
 [node name="Level Exit" type="CollisionShape2D" parent="Level Exit" unique_id=1330416174]
 position = Vector2(757, 856)
 shape = SubResource("RectangleShape2D_36ke7")
 
-[connection signal="body_shape_entered" from="Level Exit" to="DJ_Simon" method="_on_level_exit_body_shape_entered"]
+[node name="Enemy Placeholder" type="Area2D" parent="." unique_id=1095673896 groups=["Enemy"]]
+
+[node name="Enemy Shape" type="CollisionShape2D" parent="Enemy Placeholder" unique_id=1541698744 groups=["Enemy"]]
+position = Vector2(615, 906)
+shape = SubResource("RectangleShape2D_riv1q")

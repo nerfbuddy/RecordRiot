@@ -29,7 +29,7 @@ animations = [{
 }],
 "loop": 0,
 "name": &"atk",
-"speed": 5.0
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -86,16 +86,20 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5364x"]
 size = Vector2(96, 176)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0pbw2"]
+size = Vector2(40, 103)
+
 [node name="DJ_Simon" type="CharacterBody2D" unique_id=922800939]
 position = Vector2(-10, -3)
 script = ExtResource("1_5364x")
-metadata/_edit_group_ = true
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1919738048]
 texture_filter = 1
 position = Vector2(0, -1)
 sprite_frames = SubResource("SpriteFrames_rbcw5")
-animation = &"jump"
+animation = &"atk"
+frame = 2
+frame_progress = 1.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=921589800]
 position = Vector2(-8, 40)
@@ -104,3 +108,14 @@ shape = SubResource("RectangleShape2D_5364x")
 [node name="CoyoteTimer" type="Timer" parent="." unique_id=12857983]
 wait_time = 0.15
 one_shot = true
+
+[node name="AttackCooldown" type="Timer" parent="." unique_id=900316240]
+wait_time = 0.4
+one_shot = true
+
+[node name="Melee_Hitbox" type="Area2D" parent="." unique_id=715205526]
+position = Vector2(60, 37)
+metadata/_edit_group_ = true
+
+[node name="Melee_Shape" type="CollisionShape2D" parent="Melee_Hitbox" unique_id=981350175]
+shape = SubResource("RectangleShape2D_0pbw2")
