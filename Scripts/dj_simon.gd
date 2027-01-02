@@ -1,4 +1,7 @@
+class_name Dj_simon
+
 extends CharacterBody2D
+
 
 @onready var coyote_timer: Timer = $CoyoteTimer
 
@@ -19,6 +22,16 @@ var swap_direction_left = false
 var swap_direction_right = false
 var jumped = false
 var isJumpedAnimationDelay = false
+
+var _path_find_2d: TileMapLayerPathFind
+var _path: Array[TileMapLayerPathFind.PointInfo] = []
+var _target: TileMapLayerPathFind.PointInfo = null
+var _prev_target: TileMapLayerPathFind.PointInfo = null
+
+func _ready() -> void:
+	# Called when the node is added to the scene for the first time.
+	# Initialization here
+	_path_find_2d = get_tree().get_first_node_in_group("TileMapLayerPath") as TileMapLayerPathFind
 
 func _physics_process(delta: float) -> void:
 	#print("Jumped: ", jumped, " Hold Jump: ", hold_jump, " Hold Jump Buffer: ", hold_jump_BUFFER, "Is On Floor: ", is_on_floor())

@@ -1,11 +1,15 @@
 [gd_scene format=3 uid="uid://cjcrnwffdscri"]
 
 [ext_resource type="Texture2D" uid="uid://b0frvhg4yxrwd" path="res://ViolinViola_idk-export.png" id="1_i4a7s"]
+[ext_resource type="Script" uid="uid://km86qmwa3d61" path="res://Scripts/basic_enemy.gd" id="1_x51mg"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_x51mg"]
 size = Vector2(42, 51)
 
 [node name="Jumper" type="CharacterBody2D" unique_id=1171282191]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_x51mg")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1166982840]
 texture_filter = 1
@@ -15,3 +19,9 @@ texture = ExtResource("1_i4a7s")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1933090265]
 position = Vector2(0, 4.5)
 shape = SubResource("RectangleShape2D_x51mg")
+
+[node name="PathFindTimer" type="Timer" parent="." unique_id=424503507]
+process_mode = 3
+wait_time = 0.449
+
+[connection signal="timeout" from="PathFindTimer" to="." method="_on_path_find_timer_timeout"]
