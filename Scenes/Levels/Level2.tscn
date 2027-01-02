@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://lalxjbeaa2nd"]
 
-[ext_resource type="PackedScene" uid="uid://cn1d0mrwjgs7p" path="res://Scenes/Key Scenes/dj_simon.tscn" id="1_nmjpi"]
-[ext_resource type="Texture2D" uid="uid://dl3fgx4n6umd3" path="res://Sprites/Block_Test.png" id="2_xdadj"]
+[ext_resource type="PackedScene" uid="uid://cn1d0mrwjgs7p" path="res://Scenes/Key_Scenes/dj_simon.tscn" id="1_nmjpi"]
+[ext_resource type="Texture2D" uid="uid://dl3fgx4n6umd3" path="res://Sprites/Mozart_Block.png" id="2_xdadj"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_1y8me"]
 texture = ExtResource("2_xdadj")

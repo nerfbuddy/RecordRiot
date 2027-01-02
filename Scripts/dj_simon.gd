@@ -10,7 +10,7 @@ extends CharacterBody2D
 const SPEED = 400.0
 const ACClELERATION = 3500
 const SLOW = 4500
-const JUMP_VELOCITY = -625.0
+const JUMP_VELOCITY = -800
 const JUMP_FALL_LIGHT = 105
 const JUMP_FALL_MIDDLE = 200
 const JUMP_FALL_HEAVY = 285
@@ -37,7 +37,6 @@ func _physics_process(delta: float) -> void:
 
 	# Handle jump.
 	if Input.is_action_just_pressed("Jump") and is_on_floor():
-		hold_jump = true
 		velocity.y = JUMP_VELOCITY
 		jumped = true
 		
@@ -72,14 +71,21 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("Jump"):
 		hold_jump = true
 	
+	if !coyote_timer.is_stopped() and Input.is_action_pressed("Jump"):
+		hold_jump_BUFFER = false
+		
 	
 	#Coyote Jump
-	if !is_on_floor() and !jumped and coyote_timer.is_stopped():
-		coyote_timer.start()
-		jumped = true
+	if !is_on_floor() and !jumped:
+			coyote_timer.start()
+			jumped = true
+
+			
+		
 		
 	if !coyote_timer.is_stopped() and Input.is_action_just_pressed("Jump"):
 		velocity.y = JUMP_VELOCITY
+		
 	#Left and Right movement
 	if Input.is_action_pressed("Left"):
 		# if !jumped:
