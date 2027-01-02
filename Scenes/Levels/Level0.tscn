@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://dq0ng7pkku7o1"]
+
+[ext_resource type="PackedScene" uid="uid://cn1d0mrwjgs7p" path="res://Scenes/Key Scenes/dj_simon.tscn" id="1_prorm"]
+[ext_resource type="Texture2D" uid="uid://dl3fgx4n6umd3" path="res://Sprites/Block_Test.png" id="2_t27ic"]
+[ext_resource type="Texture2D" uid="uid://b0t3xo8h6d71a" path="res://Sprites/Start button placeholder.jpg" id="3_es8ky"]
+[ext_resource type="Script" uid="uid://i8my80xelo70" path="res://Scripts/button.gd" id="4_cpnto"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_36ke7"]
+texture = ExtResource("2_t27ic")
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_0xm2m"]
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_36ke7")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_36ke7"]
+size = Vector2(145, 263)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_riv1q"]
+size = Vector2(117, 180)
+
+[node name="LevelRoot" type="Node2D" unique_id=1785090640]
+
+[node name="DJ_Simon" parent="." unique_id=922800939 instance=ExtResource("1_prorm")]
+position = Vector2(-383, 764)
+
+[node name="Block" type="TileMapLayer" parent="." unique_id=161862362]
+scale = Vector2(2.5, 2.5)
+tile_set = SubResource("TileSet_0xm2m")
+
+[node name="Level Exit" type="Area2D" parent="." unique_id=953648430]
+position = Vector2(524, -94)
+
+[node name="Level Exit" type="CollisionShape2D" parent="Level Exit" unique_id=1330416174]
+position = Vector2(-803, 278)
+shape = SubResource("RectangleShape2D_36ke7")
+
+[node name="Enemy Placeholder" type="Area2D" parent="." unique_id=1095673896 groups=["Enemy"]]
+
+[node name="Enemy Shape" type="CollisionShape2D" parent="Enemy Placeholder" unique_id=1541698744 groups=["Enemy"]]
+position = Vector2(-257, 754)
+shape = SubResource("RectangleShape2D_riv1q")
+
+[node name="Control" type="Control" parent="." unique_id=960378194]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Button" type="Button" parent="Control" unique_id=1452195042]
+layout_mode = 0
+offset_left = 514.0
+offset_top = 88.0
+offset_right = 917.0
+offset_bottom = 878.0
+text = "
+"
+icon = ExtResource("3_es8ky")
+script = ExtResource("4_cpnto")
+
+[connection signal="pressed" from="Control/Button" to="Control/Button" method="_on_pressed"]
