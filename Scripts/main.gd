@@ -1,6 +1,6 @@
 extends Node2D
 
-var level = 1
+var level = 0
 var current_level_root: Node = null
 
 
@@ -32,3 +32,9 @@ func _on_level_exit_body_entered(body: Node2D) -> void:
 	if body.name == "DJ_Simon":
 		level += 1
 		call_deferred("_load_level", level)
+
+func _process(_delta: float) -> void:
+	if GlobalScript.exit_title:
+		level += 1
+		call_deferred("_load_level", level)
+		GlobalScript.exit_title = false
