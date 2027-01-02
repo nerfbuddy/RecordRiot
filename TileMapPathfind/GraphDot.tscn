@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://cgny12sbphsuj"]
+
+[ext_resource type="Texture2D" uid="uid://vgnepcjfeu2j" path="res://Sprites/Graphdot.png" id="1_npb76"]
+
+[node name="GraphDot" type="Sprite2D" unique_id=1992714401]
+texture_filter = 1
+texture = ExtResource("1_npb76")
