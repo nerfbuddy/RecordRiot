@@ -73,13 +73,7 @@ func _physics_process(delta: float) -> void:
 		jumped = true
 		
 	if !coyote_timer.is_stopped() and Input.is_action_just_pressed("Jump"):
-		
 		velocity.y = JUMP_VELOCITY
-			
-		
-	# Get the input direction and handle the movement/deceleration.
-	# As good practice, you should replace UI actions with custom gameplay actions.
-	
 	#Left and Right movement
 	if Input.is_action_pressed("Left"):
 		# if !jumped:

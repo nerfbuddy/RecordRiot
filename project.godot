@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="RecordRiot"
-run/main_scene="uid://cxosayx7cd05y"
+run/main_scene="uid://t7304g0knug4"
 config/features=PackedStringArray("4.8", "Forward Plus")
 config/icon="res://icon.svg"
 
