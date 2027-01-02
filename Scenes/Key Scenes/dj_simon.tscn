@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cn1d0mrwjgs7p"]
 
-[ext_resource type="Script" uid="uid://ck28o5kwlfsoh" path="res://dj_simon.gd" id="1_5364x"]
+[ext_resource type="Script" uid="uid://ck28o5kwlfsoh" path="res://Scripts/dj_simon.gd" id="1_5364x"]
 [ext_resource type="Texture2D" uid="uid://yjcf7h4hnxrh" path="res://Sprites/DJ_Simon_Idle_1.png" id="2_doptx"]
 [ext_resource type="Texture2D" uid="uid://csqe6040qvywe" path="res://Sprites/DJ_Simon_punch_1.png" id="2_one4y"]
 [ext_resource type="Texture2D" uid="uid://djh60v1y8v8rn" path="res://Sprites/DJ_Simon_Walk_1.png" id="3_0qcow"]
